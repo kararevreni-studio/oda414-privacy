@@ -3,58 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oda 414 - Gizlilik Politikası / Privacy Policy</title>
+  <meta name="theme-color" content="#0b0d17">
+  <title>Oda 414 — Gizlilik Politikası / Privacy Policy</title>
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #1f2937;
+    :root {
+      --bg: #080a12;
+      --card: rgba(16, 20, 35, 0.94);
+      --surface: rgba(255, 255, 255, 0.03);
+      --border: rgba(168, 85, 247, 0.28);
+      --border-soft: rgba(34, 211, 238, 0.2);
+      --text: #d6dce8;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --purple: #a855f7;
+      --cyan: #22d3ee;
     }
-    h1, h2 { color: #111827; }
-    hr { margin: 36px 0; border: none; border-top: 1px solid #d1d5db; }
-    .meta { color: #4b5563; font-size: 0.95rem; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(34, 211, 238, 0.14), transparent 42%);
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 34px;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(168, 85, 247, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(34, 211, 238, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      color: var(--heading);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .lang-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .lang-switch a {
+      display: inline-block;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--heading);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .lang-switch a:hover {
+      border-color: var(--purple);
+      background: rgba(168, 85, 247, 0.16);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      color: var(--heading);
+      letter-spacing: -0.01em;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 26px;
+    }
+
+    .pill {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+
+    .pill strong {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    section {
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--heading);
+      padding-left: 11px;
+      border-left: 3px solid var(--purple);
+    }
+
+    p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    a.inline-link {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    a.inline-link:hover {
+      color: #e9d5ff;
+      border-bottom-color: var(--purple);
+    }
+
+    hr {
+      margin: 38px 0;
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.65), rgba(34, 211, 238, 0.55), transparent);
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: #c4b5fd;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 32px;
+      }
+      .card {
+        padding: 24px 18px;
+        border-radius: 14px;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      section {
+        padding: 12px 13px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+        padding: 0;
+      }
+      .card {
+        background: #ffffff;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      section {
+        background: none;
+        border: none;
+        padding: 6px 0;
+      }
+      .lang-switch {
+        display: none;
+      }
+      h1, h2, p, .pill, .pill strong, code, a.inline-link, footer, footer span, .brand-text strong {
+        color: #111827;
+        background: none;
+        border-color: #cbd5e1;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Gizlilik Politikası — Oda 414</h1>
-  <p class="meta"><strong>Geliştirici:</strong> Karar Evreni | <strong>Paket Adı:</strong> com.kararevreni.oda414 | <strong>Yürürlük Tarihi:</strong> 24.12.2026</p>
+  <main class="container">
+    <div class="card">
+      <div class="brand-bar">
+        <div class="logo-mark" aria-hidden="true">K</div>
+        <div class="brand-text">
+          <strong>KARAR EVRENİ</strong>
+          <span>Her karar, yeni bir evren.</span>
+        </div>
+      </div>
 
-  <h2>1. Toplanan Veriler</h2>
-  <p>Oda 414 tamamen çevrimdışı çalışan, ücretsiz ve tek oyunculu bir mobil oyundur. Uygulama; ad, e-posta, konum veya cihaz kimliği dahil hiçbir kişisel veriyi toplamaz, saklamaz veya üçüncü taraflarla paylaşmaz. Kayıt veya oturum açma gerektirmez; reklam, analiz ya da takip aracı (SDK) içermez.</p>
+      <nav class="lang-switch" aria-label="Dil seçimi / Language">
+        <a href="#tr">Türkçe</a>
+        <a href="#en">English</a>
+      </nav>
 
-  <h2>2. İzinler ve İnternet Erişimi</h2>
-  <p>Oyun internet izni kullanmaz ve geliştiriciye ait herhangi bir sunucuya veri göndermez. Yalnızca oyun içi titreşim geri bildirimi için cihaz titreşim iznini (<code>VIBRATE</code>) kullanır.</p>
+      <article id="tr">
+        <h1>Gizlilik Politikası — Oda 414</h1>
+        <div class="meta-grid">
+          <div class="pill"><strong>Geliştirici:</strong> Karar Evreni</div>
+          <div class="pill"><strong>Paket Adı:</strong> com.kararevreni.oda414</div>
+          <div class="pill"><strong>Yürürlük:</strong> 24.12.2026</div>
+          <div class="pill"><strong>Son Güncelleme:</strong> 25.12.2026</div>
+        </div>
 
-  <h2>3. Yerel Kayıt Verileri ve Silme</h2>
-  <p>Oyun ilerlemesi ve ayarlar yalnızca kullanıcının kendi cihazında yerel olarak saklanır. Bu veriler telefonun ayarlarından uygulama verileri temizlenerek veya oyun cihazdan kaldırılarak kalıcı olarak silinebilir.</p>
+        <section>
+          <h2>1. Toplanan Veriler</h2>
+          <p>Oda 414 tamamen çevrimdışı çalışan, ücretsiz ve tek oyunculu bir mobil oyundur. Uygulama; ad, e-posta, konum veya cihaz kimliği dahil hiçbir kişisel veriyi toplamaz, saklamaz veya üçüncü taraflarla paylaşmaz. Kayıt veya oturum açma gerektirmez; reklam, analiz ya da takip aracı (SDK) içermez.</p>
+        </section>
 
-  <h2>4. Çocukların Gizliliği</h2>
- <p>Uygulama 13 yaş altındaki (veya geçerli yerel yasaların öngördüğü daha yüksek yaştaki) çocuklardan bilerek kişisel veri toplamaz.</p>
+        <section>
+          <h2>2. İzinler ve İnternet Erişimi</h2>
+          <p>Oyun internet izni kullanmaz ve geliştiriciye ait herhangi bir sunucuya veri göndermez. Yalnızca oyun içi titreşim geri bildirimi için cihaz titreşim iznini (<code>VIBRATE</code>) kullanır.</p>
+        </section>
 
-  <h2>5. Değişiklikler ve İletişim</h2>
-  <p>Bu politika gerektiğinde güncellenebilir ve güncel metin bu sayfada yayınlanır. Sorularınız için <strong>kararevreni@gmail.com</strong> adresinden ulaşabilirsiniz.</p>
+        <section>
+          <h2>3. Yerel Kayıt Verileri ve Silme</h2>
+          <p>Oyun ilerlemesi ve ayarlar yalnızca kullanıcının kendi cihazında yerel olarak saklanır. Bu veriler telefonun ayarlarından uygulama verileri temizlenerek veya oyun cihazdan kaldırılarak kalıcı olarak silinebilir.</p>
+        </section>
 
-  <hr>
+        <section>
+          <h2>4. Çocukların Gizliliği</h2>
+          <p>Uygulama 13 yaş altındaki (veya geçerli yerel yasaların öngördüğü daha yüksek yaştaki) çocuklardan bilerek kişisel veri toplamaz.</p>
+        </section>
 
-  <h1>Privacy Policy — Oda 414</h1>
-  <p class="meta"><strong>Developer:</strong> Karar Evreni | <strong>Package Name:</strong> com.kararevreni.oda414 | <strong>Effective Date:</strong> December 24, 2026</p>
+        <section>
+          <h2>5. Değişiklikler ve İletişim</h2>
+          <p>Bu politika gerektiğinde güncellenebilir ve güncel metin bu sayfada yayınlanır. Sorularınız için <a class="inline-link" href="mailto:kararevreni@gmail.com">kararevreni@gmail.com</a> adresinden ulaşabilirsiniz.</p>
+        </section>
 
-  <h2>1. Information We Collect</h2>
-  <p>Oda 414 is a free, offline, single-player mobile game. The application does not collect, log, store, or share any personal or sensitive user data, including name, email, location, or device identifiers. No registration is required, and there are no ads, analytics, or third-party tracking SDKs.</p>
+        <section>
+          <h2>6. Harici Bağlantılar</h2>
+          <p>Oyun, Karar Evreni'nin YouTube ve Instagram profillerine yönlendiren isteğe bağlı bağlantılar içerebilir. Bu bağlantılar yalnızca kullanıcının kendi isteğiyle harici uygulama veya internet tarayıcısında açılır. İlgili platformların veri işleme faaliyetleri kendi gizlilik politikalarına tabidir ve bu bağlantıları kullanmak oyunu oynamak için zorunlu değildir.</p>
+        </section>
+      </article>
 
-  <h2>2. Permissions and Network Access</h2>
-  <p>The game does not request internet permission and does not transmit data to external servers operated by the developer. It only uses the device vibration permission (<code>VIBRATE</code>) for in-game haptic feedback.</p>
+      <hr>
 
-  <h2>3. Local Storage and Data Deletion</h2>
-  <p>Game progress and settings are stored strictly locally on the user's device. Users can permanently delete this local data at any time by clearing the app's storage in device settings or uninstalling the game.</p>
+      <article id="en" lang="en">
+        <h1>Privacy Policy — Oda 414</h1>
+        <div class="meta-grid">
+          <div class="pill"><strong>Developer:</strong> Karar Evreni</div>
+          <div class="pill"><strong>Package Name:</strong> com.kararevreni.oda414</div>
+          <div class="pill"><strong>Effective Date:</strong> December 24, 2026</div>
+          <div class="pill"><strong>Last Updated:</strong> December 25, 2026</div>
+        </div>
 
-  <h2>4. Children's Privacy</h2>
- <p>The application does not knowingly collect personal information from children under the age of 13 (or such higher age as required by applicable local law).</p>
+        <section>
+          <h2>1. Information We Collect</h2>
+          <p>Oda 414 is a free, offline, single-player mobile game. The application does not collect, log, store, or share any personal or sensitive user data, including name, email, location, or device identifiers. No registration is required, and there are no ads, analytics, or third-party tracking SDKs.</p>
+        </section>
 
-  <h2>5. Changes and Contact</h2>
-  <p>This policy may be updated from time to time, with the latest version published on this page. If you have any questions, contact <strong>kararevreni@gmail.com</strong>.</p>
+        <section>
+          <h2>2. Permissions and Network Access</h2>
+          <p>The game does not request internet permission and does not transmit data to external servers operated by the developer. It only uses the device vibration permission (<code>VIBRATE</code>) for in-game haptic feedback.</p>
+        </section>
+
+        <section>
+          <h2>3. Local Storage and Data Deletion</h2>
+          <p>Game progress and settings are stored strictly locally on the user's device. Users can permanently delete this local data at any time by clearing the app's storage in device settings or uninstalling the game.</p>
+        </section>
+
+        <section>
+          <h2>4. Children's Privacy</h2>
+          <p>The application does not knowingly collect personal information from children under the age of 13 (or such higher age as required by applicable local law).</p>
+        </section>
+
+        <section>
+          <h2>5. Changes and Contact</h2>
+          <p>This policy may be updated from time to time, with the latest version published on this page. If you have any questions, contact <a class="inline-link" href="mailto:kararevreni@gmail.com">kararevreni@gmail.com</a>.</p>
+        </section>
+
+        <section>
+          <h2>6. External Links</h2>
+          <p>The game may contain optional links to Karar Evreni's YouTube and Instagram profiles. These links open in an external application or web browser only when initiated by the user. Data processing by those platforms is governed by their respective privacy policies, and accessing them is not required to play the game.</p>
+        </section>
+      </article>
+
+      <footer>
+        © 2026 <span>Karar Evreni</span> — Her karar, yeni bir evren.
+      </footer>
+    </div>
+  </main>
 </body>
 </html>
